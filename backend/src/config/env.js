@@ -8,6 +8,8 @@ const envSchema = z.object({
     .default("development"),
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
   ML_SERVICE_URL: z.string().url("ML_SERVICE_URL must be a valid URL"),
+  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters'),
+  JWT_EXPIRES_IN: z.string().default('1d'),
 });
 const parsed = envSchema.safeParse(process.env);
 if (!parsed.success) {
